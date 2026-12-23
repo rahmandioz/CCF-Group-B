@@ -8,86 +8,233 @@
   <title>Check Size Slab P1</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 88px; }
-    .header { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #fff; padding: 14px 16px; }
-    .header h1 { margin: 0; font-size: 17px; font-weight: 700; }
-    .header .subtitle { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-    .container { max-width: 560px; margin: 0 auto; padding: 12px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-    .tab-btn { border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer; }
-    .tab-btn.active { background: #fff; color: #1d4ed8; box-shadow: 0 2px 6px rgba(15,23,42,.1); }
-    .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #cbd5e1; }
-    .mother-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
-    .mother-input { width: 100%; font-size: 18px; font-weight: 800; padding: 11px 12px; border: 2px solid #64748b; border-radius: 10px; text-transform: uppercase; color: #0f172a; background: #fff; }
-    .strand-header { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
-    .strand-title { font-size: 15px; font-weight: 800; }
-    .slab-mother-preview { font-size: 12px; color: #475569; font-weight: 600; margin-top: 2px; }
-    .grid-head, .grid-row { display: grid; grid-template-columns: 66px 1fr 1fr 78px; gap: 6px; align-items: center; }
-    .grid-head { font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; text-align: center; margin-bottom: 6px; }
-    .grid-row { margin-bottom: 8px; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #e2e8f0 0%, #f1f5f9 45%, #e8eef5 100%);
+      color: #0f172a;
+      padding-bottom: 78px;
+      min-height: 100vh;
+    }
+
+    /* Header beraksen industri modern */
+    .header {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0f766e 160%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .pulse-dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    }
+    .header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .header .subtitle {
+      font-size: 11px; font-weight: 700; color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    .container { max-width: 440px; margin: 0 auto; padding: 10px 12px; }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: #dbe4ee; padding: 3px; border-radius: 12px; margin-bottom: 10px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 8px 6px;
+      border-radius: 9px; font-size: 13px; font-weight: 700; color: #475569;
+      cursor: pointer; transition: all .16s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.28);
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .mother-wrap { display: flex; align-items: center; gap: 10px; }
+    .mother-label {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      color: #0f172a; background: #e0f2fe; border: 1px solid #bae6fd;
+      padding: 6px 9px; border-radius: 8px; white-space: nowrap;
+    }
+    .mother-input {
+      flex: 1; font-size: 15px; font-weight: 800; padding: 8px 11px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px;
+      text-transform: uppercase; color: #0f172a; background: #f8fafc;
+      transition: all .15s ease;
+    }
+    .mother-input:focus {
+      outline: none; border-color: #0284c7; background: #fff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .strand-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid #e2e8f0;
+    }
+    .strand-title {
+      font-size: 12px; font-weight: 800; color: #0f172a;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .strand-title::before {
+      content: ""; width: 4px; height: 14px; border-radius: 4px;
+      background: linear-gradient(180deg, #0284c7, #10b981);
+    }
+    .slab-mother-preview {
+      font-size: 11px; color: #334155; font-weight: 700;
+      background: #f1f5f9; padding: 2px 8px; border-radius: 999px;
+    }
+
+    .grid-head, .grid-row {
+      display: grid; grid-template-columns: 54px 1fr 1fr 68px; gap: 6px; align-items: center;
+    }
+    .grid-head {
+      font-size: 10px; font-weight: 800; color: #64748b;
+      text-transform: uppercase; text-align: center; margin-bottom: 5px;
+    }
+    .grid-row { margin-bottom: 6px; }
     .grid-row:last-child { margin-bottom: 0; }
-    input[type="text"], input[type="number"] { width: 100%; padding: 10px 6px; font-size: 16px; font-weight: 700; text-align: center; border: 1.5px solid #94a3b8; border-radius: 9px; color: #0f172a; background: #fff; }
-    input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .code-input { background: #eff6ff !important; border-color: #60a5fa !important; color: #1e3a8a !important; font-size: 15px !important; }
-    .result-box { background: #f0fdf4; border: 1.5px solid #4ade80; color: #166534; border-radius: 9px; padding: 10px 4px; font-size: 16px; font-weight: 800; text-align: center; min-height: 42px; display: flex; align-items: center; justify-content: center; }
-    .result-box.empty { background: #f8fafc; border-color: #cbd5e1; color: #64748b; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; padding: 10px 12px; display: flex; gap: 8px; z-index: 30; }
-    .btn { border: none; border-radius: 10px; padding: 13px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-reset { background: #fee2e2; color: #b91c1c; flex: 0.8; }
-    .btn-wa-img { background: #16a34a; color: #fff; flex: 2.2; }
-    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 60; opacity: 0; transition: opacity .2s; pointer-events: none; }
+
+    input[type="text"].cell-in, input[type="number"].cell-in {
+      width: 100%; padding: 8px 4px; font-size: 14px; font-weight: 700;
+      text-align: center; border: 1.5px solid #e2e8f0; border-radius: 9px;
+      color: #0f172a; background: #f8fafc; transition: all .15s ease;
+    }
+    input[type="text"].cell-in:focus, input[type="number"].cell-in:focus {
+      outline: none; border-color: #0284c7; background: #fff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .code-input {
+      background: linear-gradient(180deg, #eff6ff, #dbeafe) !important;
+      border-color: #93c5fd !important;
+      color: #1e3a8a !important; font-size: 13px !important; font-weight: 800 !important;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border: 1.5px solid #34d399; color: #064e3b;
+      border-radius: 9px; padding: 8px 2px; font-size: 14px; font-weight: 800;
+      text-align: center; min-height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.18);
+    }
+    .result-box.empty {
+      background: #f8fafc; border-color: #e2e8f0; color: #94a3b8;
+      font-weight: 600; box-shadow: none;
+    }
+
+    /* Bottom bar */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #cbd5e1;
+      padding: 9px 12px; display: flex; gap: 8px; z-index: 30;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-inner { max-width: 440px; width: 100%; margin: 0 auto; display: flex; gap: 8px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 12px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: transform .1s ease, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-reset { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; flex: 0.72; }
+    .btn-wa-img {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff; flex: 2.28;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.32);
+    }
+
+    .toast {
+      position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; z-index: 60;
+      opacity: 0; transition: opacity .2s; pointer-events: none;
+    }
     .toast.show { opacity: 1; }
 
-    /* Modal Preview (tanpa auto-download) */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); display: none; align-items: center; justify-content: center; z-index: 70; padding: 14px; }
+    /* Modal Preview */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center;
+      z-index: 70; padding: 14px; backdrop-filter: blur(3px);
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: #fff; border-radius: 16px; width: 100%; max-width: 520px; padding: 14px; max-height: 90vh; overflow-y: auto; }
-    .modal-card img { width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; display: block; }
-    .modal-note { font-size: 12px; color: #475569; margin: 10px 0; text-align: center; }
+    .modal-card {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
+      padding: 12px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-card img { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; display: block; }
+    .modal-note { font-size: 11px; color: #475569; margin: 8px 0; text-align: center; }
     .modal-actions { display: flex; gap: 8px; }
-    .btn-copy-img { background: #1d4ed8; color: #fff; flex: 1; }
-    .btn-close-modal { background: #e2e8f0; color: #0f172a; flex: 0.8; }
+    .btn-copy-img { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; flex: 1; }
+    .btn-close-modal { background: #f1f5f9; color: #0f172a; flex: 0.72; }
   </style>
 </head>
 <body>
   <div class="header">
-    <h1>Check Size Slab P1</h1>
-    <div class="subtitle" id="modeSubtitle">Mode: Pickup 3</div>
+    <div class="header-left">
+      <span class="pulse-dot"></span>
+      <h1>Check Size Slab P1</h1>
+    </div>
+    <div class="subtitle" id="modeSubtitle">Pickup 3</div>
   </div>
 
   <div class="container">
     <div class="tabs">
       <button type="button" class="tab-btn active" id="tabP3">Pickup 3</button>
-      <button type="button" class="tab-btn" id="tabP34">Pickup 3 & 4</button>
+      <button type="button" class="tab-btn" id="tabP34">Pickup 3 &amp; 4</button>
     </div>
 
     <div class="card">
-      <label class="mother-label" for="motherSlab">No. Slab (Mother)</label>
-      <input type="text" id="motherSlab" class="mother-input" placeholder="Contoh: SK20557" autocomplete="off" />
+      <div class="mother-wrap">
+        <label class="mother-label" for="motherSlab">No. Slab</label>
+        <input type="text" id="motherSlab" class="mother-input" placeholder="SK20557" autocomplete="off" />
+      </div>
     </div>
 
     <div class="card">
       <div class="strand-header">
         <div class="strand-title" id="strandATitle">STRAND A • PICKUP 3</div>
-        <div class="slab-mother-preview">Mother: <span class="motherPreview">-</span></div>
+        <div class="slab-mother-preview"><span class="motherPreview">-</span></div>
       </div>
       <div class="grid-head"><div></div><div>Head</div><div>Tail</div><div>Result</div></div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_A_0" value="021" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_A_0" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_A_0" />
+        <input type="text" class="cell-in code-input" id="code_A_0" value="021" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_0" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_0" />
         <div class="result-box empty" id="res_A_0">-</div>
       </div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_A_1" value="022" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_A_1" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_A_1" />
+        <input type="text" class="cell-in code-input" id="code_A_1" value="022" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_1" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_1" />
         <div class="result-box empty" id="res_A_1">-</div>
       </div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_A_2" value="023" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_A_2" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_A_2" />
+        <input type="text" class="cell-in code-input" id="code_A_2" value="023" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_2" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_2" />
         <div class="result-box empty" id="res_A_2">-</div>
       </div>
     </div>
@@ -95,39 +242,41 @@
     <div class="card">
       <div class="strand-header">
         <div class="strand-title" id="strandBTitle">STRAND B • PICKUP 3</div>
-        <div class="slab-mother-preview">Mother: <span class="motherPreview">-</span></div>
+        <div class="slab-mother-preview"><span class="motherPreview">-</span></div>
       </div>
       <div class="grid-head"><div></div><div>Head</div><div>Tail</div><div>Result</div></div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_B_0" value="521" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_B_0" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_B_0" />
+        <input type="text" class="cell-in code-input" id="code_B_0" value="521" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_0" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_0" />
         <div class="result-box empty" id="res_B_0">-</div>
       </div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_B_1" value="522" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_B_1" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_B_1" />
+        <input type="text" class="cell-in code-input" id="code_B_1" value="522" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_1" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_1" />
         <div class="result-box empty" id="res_B_1">-</div>
       </div>
       <div class="grid-row">
-        <input type="text" class="code-input" id="code_B_2" value="523" />
-        <input type="number" inputmode="numeric" placeholder="0" id="head_B_2" />
-        <input type="number" inputmode="numeric" placeholder="0" id="tail_B_2" />
+        <input type="text" class="cell-in code-input" id="code_B_2" value="523" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_2" />
+        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_2" />
         <div class="result-box empty" id="res_B_2">-</div>
       </div>
     </div>
   </div>
 
   <div class="bottom-bar">
-    <button type="button" class="btn btn-reset" id="btnReset">Reset</button>
-    <button type="button" class="btn btn-wa-img" id="btnShareImg">Share Gambar WA</button>
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-reset" id="btnReset">Reset</button>
+      <button type="button" class="btn btn-wa-img" id="btnShareImg">Share Gambar WA</button>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="previewModal">
     <div class="modal-card">
       <img id="previewImg" alt="Preview Hasil Slab" />
-      <div class="modal-note">Tekan &amp; tahan gambar untuk menyalin/membagikan ke WhatsApp (tidak otomatis terunduh).</div>
+      <div class="modal-note">Tekan &amp; tahan gambar untuk mengirim ke WhatsApp (tidak otomatis terunduh).</div>
       <div class="modal-actions">
         <button type="button" class="btn btn-copy-img" id="btnCopyImg">Salin Gambar</button>
         <button type="button" class="btn btn-close-modal" id="btnCloseModal">Tutup</button>
@@ -145,7 +294,7 @@
     function toast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
     function getConst(strand, idx) {
@@ -173,7 +322,7 @@
       const isP34 = m === 'p34';
       document.getElementById('tabP3').classList.toggle('active', !isP34);
       document.getElementById('tabP34').classList.toggle('active', isP34);
-      document.getElementById('modeSubtitle').textContent = isP34 ? 'Mode: Pickup 3 & 4' : 'Mode: Pickup 3';
+      document.getElementById('modeSubtitle').textContent = isP34 ? 'Pickup 3 & 4' : 'Pickup 3';
       document.getElementById('strandATitle').textContent = isP34 ? 'STRAND A • PICKUP 4' : 'STRAND A • PICKUP 3';
       recalcAll();
     }
@@ -218,85 +367,109 @@
       const mother = (document.getElementById('motherSlab').value || '-').toUpperCase();
       const titleA = mode === 'p34' ? 'PICKUP 4' : 'PICKUP 3';
       const titleB = 'PICKUP 3';
+      const modeLabel = mode === 'p34' ? 'Pickup 3 & 4' : 'Pickup 3';
       const tgl = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
 
       const canvas = document.createElement('canvas');
       canvas.width = 960;
-      canvas.height = 820;
+      canvas.height = 830;
       const ctx = canvas.getContext('2d');
 
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bgGrad.addColorStop(0, '#eef2f7');
-      bgGrad.addColorStop(1, '#e2e8f0');
+      // Latar belakang gradien
+      const bgGrad = ctx.createLinearGradient(0, 0, 960, 830);
+      bgGrad.addColorStop(0, '#0f172a');
+      bgGrad.addColorStop(0.5, '#1e293b');
+      bgGrad.addColorStop(1, '#0f766e');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = '#0f172a';
-      roundRect(ctx, 28, 24, 904, 104, 18);
+      // Header Banner
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      roundRect(ctx, 28, 26, 904, 106, 20);
       ctx.fill();
-      ctx.fillStyle = '#22c55e';
-      roundRect(ctx, 28, 24, 10, 104, 5);
+
+      const accentGrad = ctx.createLinearGradient(28, 26, 28, 132);
+      accentGrad.addColorStop(0, '#34d399');
+      accentGrad.addColorStop(1, '#0284c7');
+      ctx.fillStyle = accentGrad;
+      roundRect(ctx, 28, 26, 12, 106, 6);
       ctx.fill();
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 32px sans-serif';
-      ctx.fillText('CHECK SIZE SLAB P1', 58, 70);
-      ctx.fillStyle = '#94a3b8';
+      ctx.font = '800 34px sans-serif';
+      ctx.fillText('CHECK SIZE SLAB P1', 60, 72);
+      ctx.fillStyle = '#cbd5e1';
       ctx.font = '600 19px sans-serif';
-      ctx.fillText(`${mode === 'p34' ? 'Pickup 3 & 4' : 'Pickup 3'}  •  ${tgl}`, 58, 104);
+      ctx.fillText(tgl, 60, 108);
 
-      const drawExcelCard = (y, sectionTitle, strand) => {
-        const cardH = 312;
+      // Pill Mode di kanan header
+      ctx.fillStyle = '#10b981';
+      roundRect(ctx, 706, 54, 202, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#052e16';
+      ctx.font = '800 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(modeLabel, 807, 86);
+
+      const drawExcelCard = (y, sectionTitle, strand, badgeColor) => {
+        const cardH = 316;
         const x = 28;
         const w = 904;
 
         ctx.save();
-        ctx.fillStyle = '#ffffff';
-        roundRect(ctx, x, y, w, cardH, 16);
+        ctx.fillStyle = '#f8fafc';
+        roundRect(ctx, x, y, w, cardH, 20);
         ctx.fill();
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 2;
-        ctx.stroke();
 
+        // Header bar section
         ctx.fillStyle = '#0f172a';
-        ctx.font = '800 24px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(sectionTitle, x + w / 2, y + 38);
+        roundRect(ctx, x + 14, y + 12, w - 28, 44, 12);
+        ctx.fill();
+        ctx.fillStyle = badgeColor;
+        roundRect(ctx, x + 14, y + 12, 10, 44, 5);
+        ctx.fill();
 
-        const hy = y + 54;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sectionTitle, x + w / 2, y + 42);
+
+        // Header kolom tabel
+        const hy = y + 66;
         const cols = [
-          { label: 'No Slab', x: x + 16, w: 300 },
+          { label: 'No Slab', x: x + 14, w: 302 },
           { label: 'HEAD', x: x + 316, w: 192 },
           { label: 'TAIL', x: x + 508, w: 192 },
-          { label: 'RESULT', x: x + 700, w: 188 }
+          { label: 'RESULT', x: x + 700, w: 190 }
         ];
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(x + 16, hy, w - 32, 46);
-        ctx.strokeStyle = '#94a3b8';
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(x + 14, hy, w - 28, 44);
+        ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(x + 16, hy, w - 32, 46);
+        ctx.strokeRect(x + 14, hy, w - 28, 44);
 
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '700 22px sans-serif';
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 20px sans-serif';
         cols.forEach(c => {
           ctx.beginPath();
           ctx.moveTo(c.x, hy);
-          ctx.lineTo(c.x, hy + 46);
+          ctx.lineTo(c.x, hy + 44);
           ctx.stroke();
-          ctx.fillText(c.label, c.x + c.w / 2, hy + 31);
+          ctx.fillText(c.label, c.x + c.w / 2, hy + 30);
         });
 
-        const by = hy + 46;
+        // Body rows (No Slab ter-merge di kiri)
+        const by = hy + 44;
         const rowH = 62;
-        ctx.fillStyle = '#f1f5f9';
-        ctx.fillRect(x + 16, by, 150, rowH * 3);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(x + 14, by, 152, rowH * 3);
         ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(x + 16, by, 150, rowH * 3);
+        ctx.strokeRect(x + 14, by, 152, rowH * 3);
 
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#0c4a6e';
         ctx.font = '800 23px sans-serif';
-        ctx.fillText(mother, x + 91, by + rowH * 1.5 + 8);
+        ctx.fillText(mother, x + 90, by + rowH * 1.5 + 8);
 
         [0, 1, 2].forEach(i => {
           const ry = by + i * rowH;
@@ -305,20 +478,23 @@
           const tail = String(document.getElementById(`tail_${strand}_${i}`).value || '-').trim();
           const res = calcRow(strand, i);
 
-          ctx.fillStyle = '#ffffff';
+          // Kode daughter
+          ctx.fillStyle = '#eff6ff';
           ctx.fillRect(x + 166, ry, 150, rowH);
           ctx.strokeRect(x + 166, ry, 150, rowH);
-          ctx.fillStyle = '#1e3a8a';
-          ctx.font = '700 25px sans-serif';
+          ctx.fillStyle = '#1d4ed8';
+          ctx.font = '800 25px sans-serif';
           ctx.fillText(code || '-', x + 241, ry + 40);
 
+          // Head
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(x + 316, ry, 192, rowH);
           ctx.strokeRect(x + 316, ry, 192, rowH);
           ctx.fillStyle = '#0f172a';
-          ctx.font = '600 25px sans-serif';
+          ctx.font = '700 25px sans-serif';
           ctx.fillText(head || '-', x + 412, ry + 40);
 
+          // Tail
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(x + 508, ry, 192, rowH);
           ctx.strokeRect(x + 508, ry, 192, rowH);
@@ -326,18 +502,26 @@
           ctx.font = '700 25px sans-serif';
           ctx.fillText(tail || '-', x + 604, ry + 40);
 
-          ctx.fillStyle = res !== null ? '#bbf7d0' : '#f1f5f9';
-          ctx.fillRect(x + 700, ry, 188, rowH);
-          ctx.strokeRect(x + 700, ry, 188, rowH);
-          ctx.fillStyle = res !== null ? '#14532d' : '#64748b';
+          // Result
+          const rGrad = ctx.createLinearGradient(x + 700, ry, x + 890, ry + rowH);
+          if (res !== null) {
+            rGrad.addColorStop(0, '#bbf7d0');
+            rGrad.addColorStop(1, '#86efac');
+            ctx.fillStyle = rGrad;
+          } else {
+            ctx.fillStyle = '#f1f5f9';
+          }
+          ctx.fillRect(x + 700, ry, 190, rowH);
+          ctx.strokeRect(x + 700, ry, 190, rowH);
+          ctx.fillStyle = res !== null ? '#064e3b' : '#64748b';
           ctx.font = '800 27px sans-serif';
-          ctx.fillText(res !== null ? String(res) : '-', x + 794, ry + 40);
+          ctx.fillText(res !== null ? String(res) : '-', x + 795, ry + 40);
         });
         ctx.restore();
       };
 
-      drawExcelCard(148, titleA, 'A');
-      drawExcelCard(482, titleB, 'B');
+      drawExcelCard(154, titleA, 'A', '#38bdf8');
+      drawExcelCard(490, titleB, 'B', '#34d399');
 
       return canvas;
     }
