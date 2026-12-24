@@ -21,34 +21,36 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0f766e 160%);
       color: #fff;
       padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
     }
-    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .pulse-dot {
-      width: 9px; height: 9px; border-radius: 999px;
+      width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0;
       background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
     }
-    .header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
     .header .subtitle {
       font-size: 11px; font-weight: 700; color: #a7f3d0;
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 3px 10px; border-radius: 999px;
-      white-space: nowrap;
+      white-space: nowrap; flex-shrink: 0;
     }
 
     .container { max-width: 440px; margin: 0 auto; padding: 10px 12px; }
 
     .tabs {
+      position: relative; z-index: 5;
       display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
       background: #dbe4ee; padding: 3px; border-radius: 12px; margin-bottom: 10px;
       box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
     }
     .tab-btn {
-      border: none; background: transparent; padding: 8px 6px;
-      border-radius: 9px; font-size: 13px; font-weight: 700; color: #475569;
-      cursor: pointer; transition: all .16s ease;
+      border: none; background: transparent; padding: 9px 6px;
+      border-radius: 9px; font-size: 12.5px; font-weight: 700; color: #475569;
+      cursor: pointer; transition: all .16s ease; touch-action: manipulation;
     }
     .tab-btn.active {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
@@ -216,7 +218,7 @@
 
     <div class="card">
       <div class="strand-header">
-        <div class="strand-title" id="strandATitle">STRAND A • PICKUP CRANE 3</div>
+        <div class="strand-title" id="strandATitle">STRAND A</div>
       </div>
       <div class="slab-row">
         <span class="slab-badge">No. Slab</span>
@@ -246,7 +248,7 @@
 
     <div class="card">
       <div class="strand-header">
-        <div class="strand-title" id="strandBTitle">STRAND B • PICKUP CRANE 3</div>
+        <div class="strand-title" id="strandBTitle">STRAND B</div>
       </div>
       <div class="slab-row">
         <span class="slab-badge">No. Slab</span>
@@ -384,12 +386,15 @@
       document.getElementById('tabP3').classList.toggle('active', !isP34);
       document.getElementById('tabP34').classList.toggle('active', isP34);
       document.getElementById('modeSubtitle').textContent = isP34 ? 'Pickup Crane 3 & 4' : 'Pickup Crane 3';
-      document.getElementById('strandATitle').textContent = isP34 ? 'STRAND A • PICKUP CRANE 4' : 'STRAND A • PICKUP CRANE 3';
+      document.getElementById('strandATitle').textContent = isP34 ? 'STRAND A • PICKUP CRANE 4' : 'STRAND A';
+      document.getElementById('strandBTitle').textContent = isP34 ? 'STRAND B • PICKUP CRANE 3' : 'STRAND B';
       recalcAll();
     }
 
-    document.getElementById('tabP3').onclick = () => setMode('p3');
-    document.getElementById('tabP34').onclick = () => setMode('p34');
+    const tabP3 = document.getElementById('tabP3');
+    const tabP34 = document.getElementById('tabP34');
+    tabP3.addEventListener('click', () => setMode('p3'));
+    tabP34.addEventListener('click', () => setMode('p34'));
 
     const slabAEl = document.getElementById('slabA');
     const slabBEl = document.getElementById('slabB');
@@ -515,3 +520,131 @@
         roundRect(ctx, x + 14, y + 12, 10, 44, 5);
         ctx.fill();
 
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 21px sans-serif';
+        ctx.fillText(sectionTitle, x + w / 2, y + 41);
+
+        const hy = y + 66;
+        const cols = [
+          { label: 'No. Slab', x: x + 14, w: 302 },
+          { label: 'HEAD', x: x + 316, w: 192 },
+          { label: 'TAIL', x: x + 508, w: 192 },
+          { label: 'RESULT', x: x + 700, w: 190 }
+        ];
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(x + 14, hy, w - 28, 44);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x + 14, hy, w - 28, 44);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 20px sans-serif';
+        cols.forEach(c => {
+          ctx.beginPath();
+          ctx.moveTo(c.x, hy);
+          ctx.lineTo(c.x, hy + 44);
+          ctx.stroke();
+          ctx.fillText(c.label, c.x + c.w / 2, hy + 30);
+        });
+
+        const by = hy + 44;
+
+        rowIndices.forEach((i, pos) => {
+          const ry = by + pos * rowH;
+          const spaced = getSpacedSlab(strand, i);
+          const head = String(document.getElementById(`head_${strand}_${i}`).value || '-').trim();
+          const tail = String(document.getElementById(`tail_${strand}_${i}`).value || '-').trim();
+          const res = calcRow(strand, i);
+
+          ctx.fillStyle = '#eff6ff';
+          ctx.fillRect(x + 14, ry, 302, rowH);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(x + 14, ry, 302, rowH);
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = '800 22px sans-serif';
+          ctx.fillText(spaced, x + 165, ry + 40);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x + 316, ry, 192, rowH);
+          ctx.strokeRect(x + 316, ry, 192, rowH);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 25px sans-serif';
+          ctx.fillText(head || '-', x + 412, ry + 40);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x + 508, ry, 192, rowH);
+          ctx.strokeRect(x + 508, ry, 192, rowH);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 25px sans-serif';
+          ctx.fillText(tail || '-', x + 604, ry + 40);
+
+          const rGrad = ctx.createLinearGradient(x + 700, ry, x + 890, ry + rowH);
+          if (res !== null) {
+            rGrad.addColorStop(0, '#dcfce7');
+            rGrad.addColorStop(1, '#bbf7d0');
+            ctx.fillStyle = rGrad;
+          } else {
+            ctx.fillStyle = '#f8fafc';
+          }
+          ctx.fillRect(x + 700, ry, 190, rowH);
+          ctx.strokeRect(x + 700, ry, 190, rowH);
+          ctx.fillStyle = res !== null ? '#14532d' : '#94a3b8';
+          ctx.font = '800 27px sans-serif';
+          ctx.fillText(res !== null ? String(res) : '-', x + 795, ry + 40);
+        });
+        ctx.restore();
+      };
+
+      drawExcelCard(cardAY, cardAHeight, titleA, 'A', '#0284c7', rowsA);
+      drawExcelCard(cardBY, cardBHeight, titleB, 'B', '#10b981', rowsB);
+
+      return canvas;
+    }
+
+    function openPreviewModal(blob) {
+      lastBlob = blob;
+      const url = URL.createObjectURL(blob);
+      document.getElementById('previewImg').src = url;
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    document.getElementById('btnCloseModal').onclick = () => {
+      document.getElementById('previewModal').classList.remove('open');
+    };
+
+    document.getElementById('btnCopyImg').onclick = async () => {
+      if (!lastBlob || !navigator.clipboard || !window.ClipboardItem) {
+        toast('Tekan & tahan gambar untuk menyalin');
+        return;
+      }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': lastBlob })]);
+        toast('Gambar disalin ke clipboard');
+      } catch {
+        toast('Tekan & tahan gambar untuk menyalin');
+      }
+    };
+
+    document.getElementById('btnShareImg').onclick = () => {
+      const slab = getSlabBase('A') || 'P1';
+      const canvas = buildCanvas();
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], `Slab_${slab}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'Check Size Slab P1' });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        openPreviewModal(blob);
+      }, 'image/png');
+    };
+
+    updateCodes();
+  </script>
+</body>
+</html>
