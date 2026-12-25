@@ -133,17 +133,15 @@
       font-size: 13px; font-weight: 800;
     }
 
-    input[type="number"].cell-in {
+    input.cell-in {
       width: 100%; padding: 8px 4px; font-size: 14px; font-weight: 700;
       text-align: center; border: 1.5px solid #e2e8f0; border-radius: 9px;
       color: #0f172a; background: #f8fafc; transition: all .15s ease;
     }
-    input[type="number"].cell-in:focus {
+    input.cell-in:focus {
       outline: none; border-color: #0284c7; background: #fff;
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
     .result-box {
       background: linear-gradient(135deg, #d1fae5, #a7f3d0);
@@ -213,7 +211,7 @@
     <div class="subtitle" id="modeSubtitle">Pickup Crane 3</div>
   </div>
 
-  <div class="container">
+  <form class="container" id="slabForm" onsubmit="return false;">
     <div class="tabs">
       <button type="button" class="tab-btn active" id="tabP3">Pickup Crane 3</button>
       <button type="button" class="tab-btn" id="tabP34">Pickup Crane 3 &amp; 4</button>
@@ -225,26 +223,26 @@
       </div>
       <div class="slab-row">
         <span class="slab-badge">No. Slab</span>
-        <input type="text" id="slabA" class="slab-input" placeholder="SK2XXXXX" autocomplete="off" />
-        <input type="text" id="prefixA" class="prefix-input" placeholder="0X" maxlength="4" inputmode="numeric" aria-label="Prefix Strand A" />
+        <input type="text" id="slabA" class="slab-input" enterkeyhint="next" placeholder="SK2XXXXX" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <input type="text" id="prefixA" class="prefix-input" enterkeyhint="next" placeholder="0X" maxlength="2" inputmode="numeric" aria-label="Prefix Strand A" />
       </div>
       <div class="grid-head"><div>Slab</div><div>Head</div><div>Tail</div><div>Result</div></div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_A_0">021</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_0" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_0" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_A_0" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="tail_A_0" />
         <div class="result-box empty" id="res_A_0">-</div>
       </div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_A_1">022</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_1" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_1" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_A_1" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="tail_A_1" />
         <div class="result-box empty" id="res_A_1">-</div>
       </div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_A_2">023</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_A_2" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_A_2" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_A_2" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="tail_A_2" />
         <div class="result-box empty" id="res_A_2">-</div>
       </div>
     </div>
@@ -255,30 +253,30 @@
       </div>
       <div class="slab-row">
         <span class="slab-badge">No. Slab</span>
-        <input type="text" id="slabB" class="slab-input" placeholder="SK2XXXXX" autocomplete="off" />
-        <input type="text" id="prefixB" class="prefix-input" placeholder="5X" maxlength="4" inputmode="numeric" aria-label="Prefix Strand B" />
+        <input type="text" id="slabB" class="slab-input" enterkeyhint="next" placeholder="SK2XXXXX" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <input type="text" id="prefixB" class="prefix-input" enterkeyhint="next" placeholder="5X" maxlength="2" inputmode="numeric" aria-label="Prefix Strand B" />
       </div>
       <div class="grid-head"><div>Slab</div><div>Head</div><div>Tail</div><div>Result</div></div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_B_0">521</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_0" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_0" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_B_0" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="tail_B_0" />
         <div class="result-box empty" id="res_B_0">-</div>
       </div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_B_1">522</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_1" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_1" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_B_1" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="tail_B_1" />
         <div class="result-box empty" id="res_B_1">-</div>
       </div>
       <div class="grid-row">
         <div class="daughter-tag" id="code_B_2">523</div>
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="head_B_2" />
-        <input type="number" class="cell-in" inputmode="numeric" placeholder="0" id="tail_B_2" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="next" placeholder="0" id="head_B_2" />
+        <input type="text" class="cell-in" inputmode="numeric" enterkeyhint="done" placeholder="0" id="tail_B_2" />
         <div class="result-box empty" id="res_B_2">-</div>
       </div>
     </div>
-  </div>
+  </form>
 
   <div class="bottom-bar">
     <div class="bottom-inner">
@@ -304,9 +302,14 @@
     const CONSTANTS = { p34_a: [10008, 10009, 10008], p34_b: [10000, 10000, 10000], p3_all: 10000 };
     const MIN_RESULT = 2400;
     const MAX_RESULT = 4300;
+    const STRAND_START_SIDE = { A: 'head', B: 'head' };
     let mode = 'p3';
-    let slabBManual = false;
+    let slabSyncSource = null; // 'A' | 'B' | null
+    let slabMirrorLocked = false;
+    let syncingSlab = false;
     let lastBlob = null;
+    let activeInputId = null;
+    let lastAdvanceAt = 0;
 
     function toast(msg) {
       const t = document.getElementById('toast');
@@ -317,14 +320,14 @@
 
     function getSlabBase(strand) {
       const a = (document.getElementById('slabA').value || '').trim().toUpperCase();
-      if (strand === 'A') return a;
       const b = (document.getElementById('slabB').value || '').trim().toUpperCase();
-      return b || a;
+      return strand === 'A' ? (a || b) : (b || a);
     }
 
     function getPrefix(strand) {
       const el = document.getElementById(strand === 'A' ? 'prefixA' : 'prefixB');
-      return (el.value || (strand === 'A' ? '02' : '52')).trim().toUpperCase();
+      const cleaned = (el.value || '').replace(/[^\d]/g, '').slice(0, 2);
+      return cleaned || (strand === 'A' ? '02' : '52');
     }
 
     function getDaughterCode(strand, idx) {
@@ -351,9 +354,17 @@
         : CONSTANTS.p3_all;
     }
 
+    function parseNum(val) {
+      const cleaned = String(val || '').replace(/[^\d.-]/g, '');
+      if (!cleaned) return NaN;
+      return parseFloat(cleaned);
+    }
+
     function calcRow(strand, idx) {
-      const h = parseFloat(document.getElementById(`head_${strand}_${idx}`).value);
-      const t = parseFloat(document.getElementById(`tail_${strand}_${idx}`).value);
+      const hEl = document.getElementById(`head_${strand}_${idx}`);
+      const tEl = document.getElementById(`tail_${strand}_${idx}`);
+      const h = parseNum(hEl.value);
+      const t = parseNum(tEl.value);
       const box = document.getElementById(`res_${strand}_${idx}`);
       if (isNaN(h) || isNaN(t)) {
         box.textContent = '-';
@@ -376,6 +387,30 @@
       const t = String(document.getElementById(`tail_${strand}_2`).value || '').trim();
       const res = calcRow(strand, 2);
       return h !== '' || t !== '' || res !== null;
+    }
+
+    function hasMinTwoDaughters(strand) {
+      return [0, 1].every(i => {
+        const h = String(document.getElementById(`head_${strand}_${i}`).value || '').trim();
+        const t = String(document.getElementById(`tail_${strand}_${i}`).value || '').trim();
+        return h !== '' && t !== '';
+      });
+    }
+
+    function getOtherStrandTarget(otherStrand) {
+      const slabEl = document.getElementById(otherStrand === 'A' ? 'slabA' : 'slabB');
+      if (String(slabEl.value || '').trim() === '') {
+        return otherStrand === 'A' ? 'slabA' : 'slabB';
+      }
+      const hasAnySide = [0, 1, 2].some(i => {
+        const h = String(document.getElementById(`head_${otherStrand}_${i}`).value || '').trim();
+        const t = String(document.getElementById(`tail_${otherStrand}_${i}`).value || '').trim();
+        return h !== '' || t !== '';
+      });
+      if (hasAnySide) {
+        return STRAND_START_SIDE[otherStrand] === 'tail' ? `tail_${otherStrand}_0` : `head_${otherStrand}_0`;
+      }
+      return otherStrand === 'A' ? 'slabA' : 'slabB';
     }
 
     function recalcAll() {
@@ -402,37 +437,147 @@
     const slabAEl = document.getElementById('slabA');
     const slabBEl = document.getElementById('slabB');
 
-    slabAEl.addEventListener('input', e => {
-      const val = e.target.value.toUpperCase();
-      e.target.value = val;
-      if (!slabBManual) {
-        slabBEl.value = val;
-      }
-      updateCodes();
-    });
+    function handleSlabInput(source, e) {
+      if (syncingSlab || (e && e.isComposing)) return;
+      const sourceEl = source === 'A' ? slabAEl : slabBEl;
+      const otherEl = source === 'A' ? slabBEl : slabAEl;
+      const otherSide = source === 'A' ? 'B' : 'A';
+      const val = sourceEl.value.toUpperCase();
+      if (sourceEl.value !== val) sourceEl.value = val;
 
-    slabBEl.addEventListener('input', e => {
-      const val = e.target.value.toUpperCase();
-      e.target.value = val;
-      if (val === '') {
-        slabBManual = false;
-        slabBEl.value = slabAEl.value;
-      } else {
-        slabBManual = val !== slabAEl.value;
+      const aEmpty = slabAEl.value === '';
+      const bEmpty = slabBEl.value === '';
+      if (aEmpty && bEmpty) {
+        slabSyncSource = null;
+        slabMirrorLocked = false;
+        updateCodes();
+        return;
       }
+
+      if (slabSyncSource === null) {
+        slabSyncSource = source;
+      }
+
+      syncingSlab = true;
+      if (slabSyncSource === source && !slabMirrorLocked) {
+        otherEl.value = val;
+      } else if (otherEl.value !== '' && val !== otherEl.value) {
+        slabMirrorLocked = true;
+      }
+      syncingSlab = false;
       updateCodes();
-    });
+    }
+
+    slabAEl.addEventListener('input', e => handleSlabInput('A', e));
+    slabBEl.addEventListener('input', e => handleSlabInput('B', e));
 
     ['prefixA', 'prefixB'].forEach(id => {
       document.getElementById(id).addEventListener('input', e => {
-        e.target.value = e.target.value.toUpperCase();
+        if (e.isComposing) return;
+        e.target.value = e.target.value.replace(/[^\d]/g, '').slice(0, 2);
         updateCodes();
       });
     });
 
+    function getNextFocusId(sourceId) {
+      if (sourceId === 'slabA') return 'prefixA';
+      if (sourceId === 'prefixA') {
+        return STRAND_START_SIDE.A === 'tail' ? 'tail_A_0' : 'head_A_0';
+      }
+      if (sourceId === 'slabB') return 'prefixB';
+      if (sourceId === 'prefixB') {
+        return STRAND_START_SIDE.B === 'tail' ? 'tail_B_0' : 'head_B_0';
+      }
+
+      const match = /^(head|tail)_([AB])_([012])$/.exec(sourceId);
+      if (!match) return null;
+
+      const [, side, strand, idxStr] = match;
+      const idx = Number(idxStr);
+      const otherStrand = strand === 'A' ? 'B' : 'A';
+      const startSide = STRAND_START_SIDE[strand];
+      const secondSide = startSide === 'tail' ? 'head' : 'tail';
+      const hasD3 = hasDaughterThree(strand);
+
+      if (idx === 0) return `${side}_${strand}_1`;
+      if (idx === 1) {
+        if (side === secondSide && !hasD3 && hasMinTwoDaughters(strand)) {
+          return getOtherStrandTarget(otherStrand);
+        }
+        return `${side}_${strand}_2`;
+      }
+      if (side === startSide) return `${secondSide}_${strand}_0`;
+      if (hasMinTwoDaughters(strand)) {
+        return getOtherStrandTarget(otherStrand);
+      }
+      return null;
+    }
+
+    function jumpToNext(sourceId) {
+      const nextId = getNextFocusId(sourceId);
+      const now = Date.now();
+      if (now - lastAdvanceAt < 140) return;
+      lastAdvanceAt = now;
+
+      setTimeout(() => {
+        const currentEl = document.getElementById(sourceId);
+        if (nextId) {
+          const nextEl = document.getElementById(nextId);
+          if (nextEl) {
+            nextEl.focus();
+            activeInputId = nextId;
+          }
+        } else if (currentEl) {
+          currentEl.blur();
+          activeInputId = null;
+        }
+      }, 20);
+    }
+
+    document.addEventListener('focusin', e => {
+      const target = e.target;
+      if (!target || !target.id) return;
+      activeInputId = target.id;
+      const match = /^(head|tail)_([AB])_([012])$/.exec(target.id);
+      if (match) {
+        const [, side, strand] = match;
+        const hasAnyValue = [0, 1, 2].some(i => {
+          const h = String(document.getElementById(`head_${strand}_${i}`).value || '').trim();
+          const t = String(document.getElementById(`tail_${strand}_${i}`).value || '').trim();
+          return h !== '' || t !== '';
+        });
+        if (!hasAnyValue) {
+          STRAND_START_SIDE[strand] = side;
+        }
+      }
+    });
+
+    document.getElementById('slabForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (activeInputId) jumpToNext(activeInputId);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        const id = (e.target && e.target.id) || activeInputId;
+        if (id && (getNextFocusId(id) !== null || id === 'tail_B_2' || id === 'head_B_2' || id === 'tail_A_2' || id === 'head_A_2')) {
+          e.preventDefault();
+          jumpToNext(id);
+        }
+      }
+    }, true);
+
     ['A', 'B'].forEach(s => [0, 1, 2].forEach(i => {
-      document.getElementById(`head_${s}_${i}`).addEventListener('input', () => calcRow(s, i));
-      document.getElementById(`tail_${s}_${i}`).addEventListener('input', () => calcRow(s, i));
+      const hEl = document.getElementById(`head_${s}_${i}`);
+      const tEl = document.getElementById(`tail_${s}_${i}`);
+      hEl.addEventListener('input', () => {
+        hEl.value = hEl.value.replace(/[^\d]/g, '');
+        calcRow(s, i);
+      });
+      tEl.addEventListener('input', () => {
+        tEl.value = tEl.value.replace(/[^\d]/g, '');
+        calcRow(s, i);
+      });
     }));
 
     document.getElementById('btnReset').onclick = () => {
@@ -441,7 +586,10 @@
       slabBEl.value = '';
       document.getElementById('prefixA').value = '';
       document.getElementById('prefixB').value = '';
-      slabBManual = false;
+      slabSyncSource = null;
+      slabMirrorLocked = false;
+      STRAND_START_SIDE.A = 'head';
+      STRAND_START_SIDE.B = 'head';
       ['A', 'B'].forEach(s => [0, 1, 2].forEach(i => {
         document.getElementById(`head_${s}_${i}`).value = '';
         document.getElementById(`tail_${s}_${i}`).value = '';
